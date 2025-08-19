@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Cell PPOB</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* A light blue-gray background */
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-lg py-6 sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo with a simple 'Z' -->
+            <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-blue-600">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 14H8v-2h5V8h-5V6h7v10z" clip-rule="evenodd" />
+                </svg>
+                <h1 class="text-2xl font-bold text-gray-900">Zenith Cell</h1>
+            </div>
+            <!-- WhatsApp Button -->
+            <a href="https://wa.me/62895410571547" target="_blank" class="bg-green-500 text-white font-semibold py-2 px-4 rounded-full hover:bg-green-600 transition-colors">
+                Hubungi Kami
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="container mx-auto px-4 py-12">
+        <section class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Layanan PPOB Lengkap & Terpercaya</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Zenith Cell menyediakan berbagai layanan pembayaran tagihan dan pembelian produk digital yang cepat dan mudah. Cukup klik, bayar, dan selesai!</p>
+        </section>
+
+        <!-- Product Grid Section -->
+        <section id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Pulsa Card -->
+            <div class="card bg-white p-6 rounded-xl text-center flex flex-col items-center">
+                <div class="mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-blue-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3m-3 0h6m-3 0V1.5m0 0a3 3 0 00-3 3v.25M12 11.25H9m3 4.5H9m3-8.25H9" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Isi Pulsa & Paket Data</h3>
+                <p class="text-gray-500 mb-6 flex-grow">Isi pulsa dan paket data untuk semua operator dengan harga termurah.</p>
+                <button onclick="showModal('Pulsa & Paket Data')" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">Beli Sekarang</button>
+            </div>
+
+            <!-- Token Listrik Card -->
+            <div class="card bg-white p-6 rounded-xl text-center flex flex-col items-center">
+                <div class="mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-yellow-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L10.5 22.5 12 13.5H3.75z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Token Listrik PLN</h3>
+                <p class="text-gray-500 mb-6 flex-grow">Beli token listrik PLN dengan cepat, aman, dan tanpa antre.</p>
+                <button onclick="showModal('Token Listrik PLN')" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">Beli Sekarang</button>
+            </div>
+
+            <!-- Bayar BPJS Card -->
+            <div class="card bg-white p-6 rounded-xl text-center flex flex-col items-center">
+                <div class="mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-red-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 009-9H3a9 9 0 009 9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 00-9 9h18a9 9 0 00-9-9z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Bayar Tagihan BPJS</h3>
+                <p class="text-gray-500 mb-6 flex-grow">Bayar iuran BPJS Kesehatan dan Ketenagakerjaan bulanan Anda dengan mudah.</p>
+                <button onclick="showModal('Bayar Tagihan BPJS')" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">Beli Sekarang</button>
+            </div>
+
+            <!-- Internet & TV Kabel Card -->
+            <div class="card bg-white p-6 rounded-xl text-center flex flex-col items-center">
+                <div class="mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-indigo-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 009-9h-3a6 6 0 01-6 6v-3a3 3 0 00-3-3H6a3 3 0 00-3 3v3a6 6 0 016 6z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Internet & TV Kabel</h3>
+                <p class="text-gray-500 mb-6 flex-grow">Bayar tagihan internet dan TV kabel Anda dari berbagai provider.</p>
+                <button onclick="showModal('Internet & TV Kabel')" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">Beli Sekarang</button>
+            </div>
+
+            <!-- E-Money & E-Wallet Card -->
+            <div class="card bg-white p-6 rounded-xl text-center flex flex-col items-center">
+                <div class="mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-green-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 009-9H3a9 9 0 009 9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 00-9 9h18a9 9 0 00-9-9z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">E-Money & E-Wallet</h3>
+                <p class="text-gray-500 mb-6 flex-grow">Isi saldo e-money dan e-wallet seperti Dana, OVO, GoPay, dan lainnya.</p>
+                <button onclick="showModal('E-Money & E-Wallet')" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">Beli Sekarang</button>
+            </div>
+
+            <!-- Tiket Kereta Api Card -->
+            <div class="card bg-white p-6 rounded-xl text-center flex flex-col items-center">
+                <div class="mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-gray-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM12 21a9 9 0 100-18 9 9 0 000 18zM12 21a9 9 0 100-18 9 9 0 000 18z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75v1.5a1.5 1.5 0 001.5 1.5h1.5v3h-3v-3h-1.5a1.5 1.5 0 00-1.5 1.5v1.5" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75V15.5a1.5 1.5 0 011.5-1.5h1.5v-3h-3v3h-1.5a1.5 1.5 0 01-1.5 1.5v1.5" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 12h-3v-1.5a1.5 1.5 0 011.5-1.5h1.5v-3h-3v3h-1.5a1.5 1.5 0 01-1.5 1.5v-1.5" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Tiket Kereta Api</h3>
+                <p class="text-gray-500 mb-6 flex-grow">Pesan tiket kereta api untuk perjalanan Anda dengan mudah dan praktis.</p>
+                <button onclick="showModal('Tiket Kereta Api')" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">Beli Sekarang</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Payment Instructions -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Langkah Pembayaran</h2>
+            <p class="text-lg text-gray-600 mb-6">
+                Terima kasih telah memilih Zenith Cell! Untuk menyelesaikan transaksi, silakan hubungi admin kami melalui WhatsApp.
+                Kami akan memandu Anda untuk melakukan pembayaran melalui aplikasi Mitra Bukalapak.
+            </p>
+            <p class="text-xl font-bold text-gray-900 mb-6">Layanan yang Anda pilih: <span id="productTitle"></span></p>
+            <a id="whatsappLink" href="https://wa.me/62895410571547?text=Halo%20Zenith%20Cell%2C%20saya%20tertarik%20untuk%20melakukan%20pembayaran%20untuk%20layanan%20" class="inline-block bg-green-500 text-white font-semibold py-3 px-8 rounded-full hover:bg-green-600 transition-colors">
+                Hubungi Admin Sekarang
+            </a>
+            <button onclick="closeModal()" class="mt-4 inline-block text-gray-500 hover:underline">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-gray-300 py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Zenith Cell. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('paymentModal');
+        const productTitle = document.getElementById('productTitle');
+        const whatsappLink = document.getElementById('whatsappLink');
+
+        function showModal(productName) {
+            productTitle.textContent = productName;
+            whatsappLink.href = `https://wa.me/62895410571547?text=Halo%20Zenith%20Cell%2C%20saya%20tertarik%20untuk%20melakukan%20pembayaran%20untuk%20layanan%20${encodeURIComponent(productName)}`;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside the content
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
